@@ -1,2 +1,2 @@
-export const communityInviteUrl = "https://chat.whatsapp.com/JQwXDovOLUMJF0cB0uwl1K";
+export const communityInviteUrl = "https://chat.whatsapp.com/LYWuNFqjhZs9CNRGdCgfJG";
 export const contactEmail = "btajicrew@gmail.com";
