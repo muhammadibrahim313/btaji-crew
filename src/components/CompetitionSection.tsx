@@ -1,5 +1,6 @@
 import { Trophy } from "lucide-react";
 import { Link } from "react-router-dom";
+import ObscuraCard from "@/components/ObscuraCard";
 import StormCostCard from "@/components/StormCostCard";
 
 export default function CompetitionSection() {
@@ -15,7 +16,8 @@ export default function CompetitionSection() {
           </div>
           <Link to="/competitions" className="text-sm text-primary hover:underline shrink-0">All competitions →</Link>
         </div>
-        <StormCostCard />
+        <ObscuraCard />
+      <StormCostCard />
       </div>
     </section>
   );

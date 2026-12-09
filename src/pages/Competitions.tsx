@@ -1,6 +1,7 @@
 import { Trophy } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ObscuraCard from "@/components/ObscuraCard";
 import StormCostCard from "@/components/StormCostCard";
 
 const Competitions = () => (
@@ -18,6 +19,7 @@ const Competitions = () => (
         who take them on. Explore our competitions, final results, and
         participant certificates.
       </p>
+      <ObscuraCard />
       <StormCostCard />
     </main>
     <Footer />

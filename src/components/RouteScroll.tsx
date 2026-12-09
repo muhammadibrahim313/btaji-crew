@@ -4,7 +4,11 @@ import { useLocation } from "react-router-dom";
 export default function RouteScroll() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
-    const title = pathname.includes("/competitions/storm-cost/certificates/")
+    const title = pathname.includes("/competitions/obscura/certificates/")
+      ? "OBSCURA Certificate"
+      : pathname === "/competitions/obscura"
+        ? "OBSCURA | Results & Participants"
+        : pathname.includes("/competitions/storm-cost/certificates/")
       ? "StormCost Certificate"
       : pathname === "/competitions/storm-cost"
         ? "StormCost | Results & Certificates"

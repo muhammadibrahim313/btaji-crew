@@ -12,6 +12,8 @@ import Resources from "./pages/Resources";
 import ResearchLab from "./pages/ResearchLab";
 import StormCost from "./pages/StormCost";
 import StormCostCertificate from "./pages/StormCostCertificate";
+import Obscura from "./pages/Obscura";
+import ObscuraCertificate from "./pages/ObscuraCertificate";
 import RouteScroll from "./components/RouteScroll";
 
 const queryClient = new QueryClient();
@@ -31,6 +33,8 @@ const App = () => (
             path="/competitions/storm-cost/certificates/:participantId"
             element={<StormCostCertificate />}
           />
+          <Route path="/competitions/obscura" element={<Obscura />} />
+          <Route path="/competitions/obscura/certificates/:participantId" element={<ObscuraCertificate />} />
           <Route path="/hackathons" element={<Hackathons />} />
           <Route path="/sessions" element={<Sessions />} />
           <Route path="/resources" element={<Resources />} />
