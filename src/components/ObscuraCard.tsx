@@ -19,7 +19,7 @@ export default function ObscuraCard() {
           </p>
           <Button variant="gradient" asChild className="mt-8">
             <Link to="/competitions/obscura">
-              Results & participants <ArrowRight size={16} />
+              Results & certificates <ArrowRight size={16} />
             </Link>
           </Button>
         </div>
@@ -30,7 +30,7 @@ export default function ObscuraCard() {
         />
       </div>
       <p className="border-t border-border px-7 md:px-12 py-4 text-sm text-muted-foreground">
-        Hosted by BTAJI Crew · Certificates are being prepared
+        Hosted by BTAJI Crew · Certificates available
       </p>
     </article>
   );

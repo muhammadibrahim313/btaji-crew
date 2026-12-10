@@ -32,7 +32,7 @@ export default function ObscuraCertificate() {
                 BTAJI Crew · OBSCURA 2026
               </p>
               <h1 className="text-3xl md:text-5xl font-display font-bold break-words">
-                {entry.member.name ?? "Name confirmation pending"}
+                {entry.member.name ?? "Name not confirmed"}
               </h1>
               <p className="mt-4 text-muted-foreground">
                 {awardLabel(entry.team)} certificate
@@ -97,11 +97,11 @@ export default function ObscuraCertificate() {
                 ) : (
                   <>
                     <h2 className="font-display text-2xl font-semibold">
-                      Certificate coming soon
+                      Certificate unavailable
                     </h2>
                     <p className="mt-4 text-muted-foreground max-w-xl mx-auto leading-relaxed">
-                      We’re preparing the individual certificates. Once they are
-                      released, you’ll be able to view and download yours here.
+                      This participant does not have a certificate in the current
+                      release. Contact BTAJI Crew if you need help with your entry.
                     </p>
                   </>
                 )}

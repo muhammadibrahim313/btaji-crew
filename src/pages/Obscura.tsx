@@ -16,6 +16,7 @@ import {
   obscuraTeams,
   obscuraAwards,
   obscuraParticipantCount,
+  obscuraCertificateCount,
   filterObscuraTeams,
   certificatePath,
   awardLabel,
@@ -172,9 +173,9 @@ export default function Obscura() {
           </div>
           <p className="my-5 text-sm text-muted-foreground max-w-3xl">
             Participation certificates require both a Kaggle submission and a
-            submitted PDF report. Each team member receives an individual
-            certificate. Certificates are being prepared and downloads are not
-            available yet.
+            submitted PDF report. {obscuraCertificateCount} individual certificates are
+            available. Search for your name, then open your certificate to preview
+            or download the PDF.
           </p>
           <a
             href={obscura.leaderboardUrl}
@@ -217,7 +218,7 @@ export default function Obscura() {
                         </Link>
                       ) : (
                         <span className="text-sm text-muted-foreground">
-                          Name confirmation pending
+                          Certificate not issued for this release
                         </span>
                       )}
                     </li>

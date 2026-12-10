@@ -5,6 +5,7 @@ import { existsSync } from "node:fs";
 import {
   obscuraTeams,
   obscuraAwards,
+  obscuraCertificateCount,
   obscuraParticipantCount,
   awardLabel,
   certificatePath,
@@ -14,7 +15,7 @@ import {
 } from "@/data/obscura";
 import ObscuraCertificate from "@/pages/ObscuraCertificate";
 
-describe("OBSCURA awards and closed certificate publication", () => {
+describe("OBSCURA awards and published certificates", () => {
   it("keeps judged placement independent of private rank and personal URLs separate", () => {
     expect(obscuraAwards.map((t) => t.privateRank)).toEqual([1, 2, 5]);
     const third = obscuraAwards[2];
@@ -31,11 +32,11 @@ describe("OBSCURA awards and closed certificate publication", () => {
     expect(awardLabel(obscuraTeams.find((t) => t.privateRank === 19)!)).toBe(
       "Research Write-up Appreciation",
     );
-    expect(obscuraTeams).toHaveLength(48);
-    expect(obscuraParticipantCount).toBe(64);
+    expect(obscuraTeams).toHaveLength(49);
+    expect(obscuraParticipantCount).toBe(65);
     expect(
       new Set(obscuraTeams.flatMap((t) => t.members.map((m) => m.id))).size,
-    ).toBe(64);
+    ).toBe(65);
   });
   it("finds teammates without replacing team membership or rank", () => {
     const result = filterObscuraTeams("  mehak IFTIKHAR  ");
@@ -44,37 +45,39 @@ describe("OBSCURA awards and closed certificate publication", () => {
     expect(result[0].members).toHaveLength(4);
     expect(filterObscuraTeams("not-a-person")).toEqual([]);
   });
-  it("does not expose certificate files while publication is closed", () => {
-    expect(obscuraCertificatesReleased).toBe(false);
-    expect(
-      obscuraTeams
-        .flatMap((t) => t.members)
-        .every((m) => certificateAssets(m) === null),
-    ).toBe(true);
-    expect(existsSync("public/certificates/obscura")).toBe(false);
+  it("publishes complete PDF and preview pairs while excluding the unnamed recipient", () => {
+    expect(obscuraCertificatesReleased).toBe(true);
+    expect(obscuraCertificateCount).toBe(64);
+    for (const member of obscuraTeams.flatMap((t) => t.members)) {
+      const assets = certificateAssets(member);
+      if (!member.name) {
+        expect(member.id).toBe("1315471-1");
+        expect(assets).toBeNull();
+        expect(existsSync(`public/certificates/obscura/${member.id}.pdf`)).toBe(false);
+      } else {
+        expect(assets).not.toBeNull();
+        expect(existsSync(`public${assets!.pdf}`)).toBe(true);
+        expect(existsSync(`public${assets!.preview}`)).toBe(true);
+      }
+    }
     render(
-      <MemoryRouter
-        initialEntries={["/competitions/obscura/certificates/1327373-1"]}
-      >
-        <Routes>
-          <Route
-            path="/competitions/obscura/certificates/:participantId"
-            element={<ObscuraCertificate />}
-          />
-        </Routes>
+      <MemoryRouter initialEntries={["/competitions/obscura/certificates/1327373-1"]}>
+        <Routes><Route path="/competitions/obscura/certificates/:participantId" element={<ObscuraCertificate />} /></Routes>
       </MemoryRouter>,
     );
-    expect(
-      screen.getByRole("heading", { name: "Maria Nadeem" }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("heading", { name: "Certificate coming soon" }),
-    ).toBeInTheDocument();
-    expect(
-      screen.queryByRole("link", { name: /download|open certificate/i }),
-    ).not.toBeInTheDocument();
-    expect(
-      document.querySelector('img[src*="certificates/obscura"]'),
-    ).toBeNull();
+    expect(screen.getByRole("heading", { name: "Maria Nadeem" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Download PDF/i })).toHaveAttribute("href", "/certificates/obscura/1327373-1.pdf");
+    expect(screen.getByRole("link", { name: /Open certificate/i })).toHaveAttribute("target", "_blank");
+    expect(screen.getByAltText("OBSCURA 3rd place certificate for Maria Nadeem")).toHaveAttribute("src", "/certificates/obscura/1327373-1.jpg");
+  });
+  it("uses approved names and keeps Tuan separate from Tung", () => {
+    const members = obscuraTeams.flatMap((t) => t.members);
+    const name = (id: string) => members.find((m) => m.id === id)?.name;
+    expect(name("1327372-1")).toBe("Kiaan Sharma");
+    expect(name("1314127-1")).toBe("Vetrila Andrei");
+    expect(name("1319920-1")).toBe("Swethan");
+    expect(name("1323747-1")).toBe("D. Lidiya");
+    expect(name("1327319-1")).toBe("Nguyen Vo Duy Tuan");
+    expect(name("1315471-1")).toBeNull();
   });
 });
