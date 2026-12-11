@@ -51,7 +51,7 @@ export default function Obscura() {
           <Button variant="gradient" asChild>
             <a href="#participants">Find your certificate</a>
           </Button>
-          <Button variant="ghost-glow" asChild>
+          <Button variant="outline" asChild>
             <a
               href={obscura.kaggleUrl}
               target="_blank"
