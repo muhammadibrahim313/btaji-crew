@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
-import { existsSync } from "node:fs";
+import publishedCertificateFiles from "@/data/certificateFiles.json";
 import {
   obscuraTeams,
   obscuraAwards,
@@ -53,11 +53,11 @@ describe("OBSCURA awards and published certificates", () => {
       if (!member.name) {
         expect(member.id).toBe("1315471-1");
         expect(assets).toBeNull();
-        expect(existsSync(`public/certificates/obscura/${member.id}.pdf`)).toBe(false);
+        expect(publishedCertificateFiles).not.toContain(`certificates/obscura/${member.id}.pdf`);
       } else {
         expect(assets).not.toBeNull();
-        expect(existsSync(`public${assets!.pdf}`)).toBe(true);
-        expect(existsSync(`public${assets!.preview}`)).toBe(true);
+        expect(publishedCertificateFiles).toContain(assets!.pdf.slice(1));
+        expect(publishedCertificateFiles).toContain(assets!.preview.slice(1));
       }
     }
     render(

@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+.vercel
+.env*
+
+# Issued certificates are delivered from Blob, not deployment output.
+/public/certificates/**/*.pdf
+/public/certificates/**/*.jpg

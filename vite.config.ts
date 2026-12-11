@@ -8,6 +8,12 @@ export default defineConfig(({ mode }) => ({
   server: {
     host: "::",
     port: 8080,
+    proxy: {
+      "/certificates": {
+        target: "https://uafwbckvacwe2tqh.public.blob.vercel-storage.com",
+        changeOrigin: true,
+      },
+    },
     hmr: {
       overlay: false,
     },

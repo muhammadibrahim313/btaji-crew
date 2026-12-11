@@ -8,7 +8,7 @@ Routes:
 
 Public data lives in `src/data/obscuraRoster.json`. Preserve permanent participant IDs when names change. `privateRank` is Kaggle rank; `awardPlace` is the judged award: private rank 5 receives third place, private rank 3 receives participation. Each third-place teammate has their own certificate.
 
-Approved files are paired as `public/certificates/obscura/<participantId>.pdf` and `.jpg`. Downloads require both assets. Source contacts, private email logs, submitted reports, local production records and combined bundles stay outside this repository.
+Approved files are paired in Vercel Blob as `certificates/obscura/<participantId>.pdf` and `.jpg`. Downloads require both assets. The website preserves the original `/certificates/obscura/` URLs through a rewrite. See [certificate storage](certificate-storage.md) for uploads and release steps. Source contacts, private email logs, submitted reports, local production records and combined bundles stay outside this repository.
 
 Swethan and D. Lidiya use names explicitly approved by the organizer. Nguyen Vo Duy Tuan's email resolves his report/leaderboard match. He is separate from tungdeptrai07.
 

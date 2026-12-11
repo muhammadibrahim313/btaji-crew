@@ -1,3 +1,5 @@
+import publishedCertificateFiles from "./certificateFiles.json";
+
 export interface Participant {
   name: string;
   username: string;
@@ -306,16 +308,10 @@ export const submissionCount = stormCostTeams.reduce(
 );
 export const certificatePath = (member: Participant) =>
   `/competitions/storm-cost/certificates/${member.username}`;
-// Never link to a PDF that isn't included in the build.
-const certificateFiles = import.meta.glob(
-  "/public/certificates/storm-cost/*.pdf",
-  { eager: true, query: "?url", import: "default" },
-);
+// Only advertise verified Blob uploads. Vercel proxies the permanent file URLs.
+const certificateFiles = new Set(publishedCertificateFiles);
 export function certificateUrl(member: Participant): string | null {
-  return Object.prototype.hasOwnProperty.call(
-    certificateFiles,
-    `/public/certificates/storm-cost/${member.certificateFile}`,
-  )
+  return certificateFiles.has(`certificates/storm-cost/${member.certificateFile}`)
     ? `/certificates/storm-cost/${encodeURIComponent(member.certificateFile)}`
     : null;
 }
