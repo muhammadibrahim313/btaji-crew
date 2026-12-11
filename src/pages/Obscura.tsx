@@ -13,6 +13,7 @@ import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import {
   obscura,
+  obscuraWinnersBanner,
   obscuraTeams,
   obscuraAwards,
   obscuraParticipantCount,
@@ -37,6 +38,8 @@ export default function Obscura() {
           <ArrowLeft size={15} />
           All competitions
         </Link>
+        <section className="grid lg:grid-cols-[0.85fr_1.15fr] gap-8 lg:gap-14 items-center" aria-label="OBSCURA results and winners">
+          <div>
         <p className="text-xs uppercase tracking-[0.16em] text-primary mb-5">
           BTAJI Crew · Kaggle + Devpost · Completed
         </p>
@@ -45,6 +48,9 @@ export default function Obscura() {
           {obscura.description}
         </p>
         <div className="flex flex-wrap gap-3 mt-7">
+          <Button variant="gradient" asChild>
+            <a href="#participants">Find your certificate</a>
+          </Button>
           <Button variant="ghost-glow" asChild>
             <a
               href={obscura.kaggleUrl}
@@ -64,6 +70,26 @@ export default function Obscura() {
             </a>
           </Button>
         </div>
+          </div>
+          <figure className="min-w-0 rounded-2xl border border-primary/20 bg-card/60 p-2 sm:p-3 shadow-xl shadow-black/10">
+            <a href={obscuraWinnersBanner.full} target="_blank" rel="noopener noreferrer" className="group block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-background">
+              <img
+                src={obscuraWinnersBanner.image}
+                srcSet={`${obscuraWinnersBanner.preview} 640w, ${obscuraWinnersBanner.image} 1800w`}
+                sizes="(min-width: 1024px) 55vw, 100vw"
+                width={1800}
+                height={1800}
+                decoding="async"
+                alt="OBSCURA winners and research write-up appreciation certificates, including all four third-place team members"
+                className="block w-full h-auto rounded-lg"
+              />
+            </a>
+            <figcaption className="flex items-center justify-between gap-3 px-2 pt-4 pb-2 text-sm text-muted-foreground">
+              <span>Celebrating our winners</span>
+              <a href={obscuraWinnersBanner.full} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 shrink-0 text-primary hover:underline">View full size <ArrowUpRight size={15} /></a>
+            </figcaption>
+          </figure>
+        </section>
         <section className="py-10" aria-labelledby="awards-title">
           <h2
             id="awards-title"

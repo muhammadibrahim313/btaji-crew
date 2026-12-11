@@ -25,6 +25,11 @@ export const obscura = {
   leaderboardUrl: "https://www.kaggle.com/competitions/obscura/leaderboard",
   devpostUrl: "https://obscura.devpost.com/",
 };
+export const obscuraWinnersBanner = {
+  preview: "/images/obscura/winners-640.webp",
+  image: "/images/obscura/winners-1800.webp",
+  full: "/images/obscura/winners-full.jpg",
+};
 export const obscuraParticipantCount = obscuraTeams.reduce(
   (n, t) => n + t.members.length,
   0,
