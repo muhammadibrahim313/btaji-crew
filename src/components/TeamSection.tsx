@@ -17,12 +17,13 @@ const coreTeam = [
 
 const ease = [0.23, 1, 0.32, 1] as const;
 
-const LinkedInButton = ({ href }: { href: string }) => (
+const LinkedInButton = ({ href, name }: { href: string; name: string }) => (
   <a
     href={href}
+    aria-label={`View ${name} on LinkedIn`}
     target="_blank"
     rel="noopener noreferrer"
-    className="inline-flex items-center gap-1.5 text-[11px] font-medium px-3 py-1.5 rounded-full bg-[hsl(210,80%,50%)]/10 text-[hsl(210,80%,55%)] border border-[hsl(210,80%,50%)]/20 hover:bg-[hsl(210,80%,50%)]/20 hover:border-[hsl(210,80%,50%)]/40 transition-all duration-300 mt-3"
+    className="inline-flex items-center gap-1.5 text-xs font-medium px-4 py-2.5 rounded-full bg-[hsl(210,80%,50%)]/10 text-[hsl(210,80%,55%)] border border-[hsl(210,80%,50%)]/20 hover:bg-[hsl(210,80%,50%)]/20 hover:border-[hsl(210,80%,50%)]/40 transition-all duration-300 mt-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
   >
     <Linkedin size={11} />
     LinkedIn
@@ -61,47 +62,47 @@ const TeamSection = () => {
 
         {/* Founder card - featured */}
         <motion.div
-          className="max-w-lg mx-auto mb-10"
+          className="max-w-3xl mx-auto mb-8 md:mb-10"
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, delay: 0.2, ease }}
         >
-          <div className="glass-card glass-card-hover rounded-3xl p-8 text-center relative overflow-hidden group">
+          <div className="glass-card glass-card-hover rounded-3xl border-primary/20 p-7 sm:p-10 text-center sm:text-left relative overflow-hidden group">
             <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700">
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-60 h-60 rounded-full bg-primary/5 blur-[60px]" />
             </div>
 
-            <div className="relative">
-              <div className="relative mx-auto mb-6 w-28 h-28">
+            <div className="relative flex flex-col sm:flex-row items-center gap-7 sm:gap-9">
+              <div className="relative shrink-0 w-32 h-32 sm:w-40 sm:h-40">
                 <div className="absolute -inset-1 rounded-full gradient-bg opacity-30 group-hover:opacity-60 transition-opacity duration-500 blur-sm" />
                 <img
                   src={founder.image}
                   alt={founder.name}
-                  className="relative w-28 h-28 rounded-full object-cover ring-2 ring-primary/20"
+                  className="relative w-full h-full rounded-full object-cover ring-2 ring-primary/20"
                 />
                 <div className="absolute -top-1 -right-1 w-8 h-8 rounded-full gradient-bg flex items-center justify-center shadow-lg">
                   <Crown size={14} className="text-primary-foreground" />
                 </div>
               </div>
-              <h3 className="text-xl font-bold text-foreground mb-1 font-display">{founder.name}</h3>
-              <p className="text-sm text-muted-foreground mb-1">{founder.role}</p>
-              <p className="text-xs text-primary/80 font-medium mb-4">Pakistan's Youngest Kaggle 3× Grandmaster</p>
-              <span className="inline-block text-xs font-semibold px-4 py-1.5 rounded-full gradient-bg text-primary-foreground tracking-wide uppercase">
-                Founder
-              </span>
-              <div className="flex justify-center">
-                <LinkedInButton href={founder.linkedin} />
+              <div className="min-w-0">
+                <span className="inline-block text-xs font-semibold text-primary tracking-[0.16em] uppercase mb-3">Founder</span>
+                <h3 className="text-2xl sm:text-3xl font-bold text-foreground mb-2 font-display leading-tight">{founder.name}</h3>
+                <p className="text-sm text-muted-foreground mb-1">{founder.role}</p>
+                <p className="text-xs text-primary/80 font-medium mb-4">Pakistan's Youngest Kaggle 3× Grandmaster</p>
+                <div className="flex justify-center sm:justify-start">
+                  <LinkedInButton href={founder.linkedin} name={founder.name} />
+                </div>
               </div>
             </div>
           </div>
         </motion.div>
 
         {/* Core team */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5 max-w-3xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5 max-w-5xl mx-auto">
           {coreTeam.map((member, i) => (
             <motion.div
               key={member.name}
-              className="glass-card glass-card-hover rounded-2xl p-6 text-center group"
+              className="glass-card glass-card-hover rounded-2xl p-6 text-center group flex flex-col items-center"
               initial={{ opacity: 0, y: 30 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.3 + i * 0.08, ease }}
@@ -116,8 +117,8 @@ const TeamSection = () => {
               </div>
               <h3 className="font-semibold text-foreground mb-1 text-sm md:text-base">{member.name}</h3>
               <p className="text-xs text-muted-foreground leading-relaxed">{member.role}</p>
-              <div className="flex justify-center">
-                {member.linkedin && <LinkedInButton href={member.linkedin} />}
+              <div className="flex justify-center mt-auto pt-3">
+                {member.linkedin && <LinkedInButton href={member.linkedin} name={member.name} />}
               </div>
             </motion.div>
           ))}
