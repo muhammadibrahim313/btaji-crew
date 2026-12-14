@@ -5,6 +5,7 @@ const alumni = [
   "Ahmad Fakhar",
   "Muhammad Bilal",
   "Moavia Hassan",
+  "Imama Kainat",
 ];
 
 export default function AlumniSection() {

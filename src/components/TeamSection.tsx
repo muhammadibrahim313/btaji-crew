@@ -3,7 +3,6 @@ import { useRef } from "react";
 import { Crown, Linkedin } from "lucide-react";
 
 import ibrahimImg from "@/assets/team/ibrahim.jpg";
-import imamaImg from "@/assets/team/imama_kainat.jfif";
 import harisImg from "@/assets/team/muhammad_haris.jfif";
 import zulqarnainImg from "@/assets/team/zulqarnain_ali.jfif";
 import faheemImg from "@/assets/team/faheem.jfif";
@@ -12,9 +11,8 @@ const founder = { name: "Muhammad Ibrahim Qasmi", role: "Founder & Lead", image:
 
 const coreTeam = [
   { name: "Zulqarnain Ali", role: "Machine Learning Engineer & Researcher", image: zulqarnainImg, linkedin: "https://www.linkedin.com/in/zulqarnainalipk/" },
-  { name: "Muhammad Haris Ahsan", role: "Software Engineer", image: harisImg },
-  { name: "Imama Kainat", role: "Software Engineer", image: imamaImg },
-  { name: "Muhammad Faheem", role: "Community Admin & AI Engineer", image: faheemImg },
+  { name: "Muhammad Haris Ahsan", role: "Software Engineer", image: harisImg, linkedin: "https://www.linkedin.com/in/iamharisahsan/" },
+  { name: "Muhammad Faheem", role: "Community Admin & AI Engineer", image: faheemImg, linkedin: "https://www.linkedin.com/in/muhammad-faheem-inayat/" },
 ];
 
 const ease = [0.23, 1, 0.32, 1] as const;
